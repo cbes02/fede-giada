@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una piccola sorpresa per noi… ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 100%);
+      color: #2c2c2c;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #8c2d38;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #4a4a4a;
+      margin-bottom: 16px;
+    }
+
+    .answer {
+      display: none;
+      background: #fff6f7;
+      border: 1px solid #f2d5d9;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 4px;
+    }
+
+    .time-unit {
+      background: #ffffff;
+      border: 1px solid #f2d5d9;
+      border-radius: 12px;
+      padding: 8px 6px;
+      min-width: 58px;
+      box-shadow: 0 2px 6px rgba(140, 45, 56, 0.06);
+    }
+
+    .time-unit span {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #8c2d38;
+    }
+
+    .time-unit small {
+      font-size: 0.7rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn {
+      background: #8c2d38;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 12px;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: #6e212a; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: #f3e7e9;
+      color: #8c2d38;
+      margin-top: 16px;
+    }
+
+    .btn-secondary:hover { background: #e6d3d6; }
+
+    .links-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reel-btn {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+    }
+
+    .map-btn {
+      background: #2b5876;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .photo-btn {
+      background: #4e4376;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>«Ho organizzato una piccola sorpresa per noi… ❤️»</h1>
+
+    <!-- Domanda 1 -->    <div class="step active" id="step-1">
+      <div class="progress">1 di 4</div>
+      <div class="question">Chi?</div>
+      <button class="btn" id="btn-ans-1" onclick="showAnswer(1)">Scopri la risposta</button>
+      <div class="answer" id="ans-1">
+        <strong>Io e te.</strong> ❤️
+        <br>
+        <button class="btn btn-secondary" onclick="nextStep(2)">Prossima domanda →</button>
+      </div>
+    </div>
+
+    <!-- Domanda 2 -->    <div class="step" id="step-2">
+      <div class="progress">2 di 4</div>
+      <div class="question">Quando?</div>
+      <button class="btn" id="btn-ans-2" onclick="showAnswer(2)">Scopri la risposta</button>
+      <div class="answer" id="ans-2">
+        <strong>17 dicembre 2026 alle 16:30.</strong>
+        <div class="countdown-box" id="countdown">
+          <div class="time-unit"><span id="cd-days">00</span><small>Giorni</small></div>
+          <div class="time-unit"><span id="cd-hours">00</span><small>Ore</small></div>
+          <div class="time-unit"><span id="cd-mins">00</span><small>Min</small></div>
+          <div class="time-unit"><span id="cd-secs">00</span><small>Sec</small></div>
+        </div>
+        <button class="btn btn-secondary" onclick="nextStep(3)">Prossima domanda →</button>
+      </div>
+    </div>
+
+    <!-- Domanda 3 -->    <div class="step" id="step-3">
+      <div class="progress">3 di 4</div>
+      <div class="question">Dove?</div>
+      <button class="btn" id="btn-ans-3" onclick="showAnswer(3)">Scopri la risposta</button>
+      <div class="answer" id="ans-3">
+        <strong>Bistrot Bertarelli 1894, Milano.</strong>
+        <div class="links-group">
+          <a class="map-btn" href="https://www.google.com/maps/place/Bistrot+Bertarelli+1894+Milano/@45.4589988,9.1850714,791m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4786c7fa4de9adab:0xb5f45e00cbc2ecdd!8m2!3d45.4589951!4d9.1876463!16s%2Fg%2F11ngssn8_l?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">📍 Apri la mappa</a>
+          <a class="photo-btn" href="https://www.google.com/maps/place/Bistrot+Bertarelli+1894+Milano/@45.4589988,9.1850714,791m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4786c7fa4de9adab:0xb5f45e00cbc2ecdd!8m2!3d45.4589951!4d9.1876463!16s%2Fg%2F11ngssn8_l?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">📸 Guarda le fotografie</a>
+        </div>
+        <button class="btn btn-secondary" onclick="nextStep(4)">Ultima domanda →</button>
+      </div>
+    </div>
+
+    <!-- Domanda 4 -->    <div class="step" id="step-4">
+      <div class="progress">4 di 4</div>
+      <div class="question">Cosa facciamo?</div>
+      <button class="btn" id="btn-ans-4" onclick="showAnswer(4)">Scopri la risposta</button>
+      <div class="answer" id="ans-4">
+        <strong>Una merenda insieme! ❤️</strong>
+        <p style="font-size: 0.95rem; margin-top: 8px; color: #555;">Un piccolo assaggio della sorpresa che ci aspetta:</p>
+        <div class="links-group">
+          <a class="reel-btn" href="https://www.instagram.com/reel/DSXjzacjCs8/?lqvp=MTdvc2w3MXd0a3duMQ==" target="_blank" rel="noopener">🎬 Guarda il Primo Reel</a>
+          <a class="reel-btn" href="https://www.instagram.com/reel/DgKA1UQqAZJ/?lqvp=MXY3Z29uZW4zdGF0dQ==" target="_blank" rel="noopener">🎬 Guarda il Secondo Reel</a>
+        </div>
+        <button class="btn btn-secondary" onclick="restart()">Ricomincia dall'inizio</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showAnswer(step) {
+      document.getElementById('btn-ans-' + step).style.display = 'none';
+      document.getElementById('ans-' + step).style.display = 'block';
+    }
+
+    function nextStep(next) {
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      document.getElementById('step-' + next).classList.add('active');
+    }
+
+    function restart() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('btn-ans-' + i).style.display = 'inline-block';
+        document.getElementById('ans-' + i).style.display = 'none';
+      }
+      nextStep(1);
+    }
+
+    // Conto alla rovescia: 17 dicembre 2026 ore 16:30 (ora italiana)
+    const targetDate = new Date("2026-12-17T16:30:00+01:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").innerHTML = "<strong>È il momento della sorpresa! ❤️</strong>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").innerText = String(days).padStart(2, '0');
+      document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("cd-mins").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("cd-secs").innerText = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
