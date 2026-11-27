@@ -226,7 +226,7 @@
           <a class="reel-btn" href="https://www.instagram.com/reel/DSXjzacjCs8/?lqvp=MTdvc2w3MXd0a3duMQ==" target="_blank" rel="noopener">🎬 Guarda il Primo Reel</a>
           <a class="reel-btn" href="https://www.instagram.com/reel/DgKA1UQqAZJ/?lqvp=MXY3Z29uZW4zdGF0dQ==" target="_blank" rel="noopener">🎬 Guarda il Secondo Reel</a>
         </div>
-        <button class="btn btn-secondary" onclick="restart()">Ricomincia dall'inizio</button>
+        <a class="btn btn-secondary" href="save-the-date.ics">📅 Salva la data</a>
       </div>
     </div>
   </div>
@@ -240,14 +240,6 @@
     function nextStep(next) {
       document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
       document.getElementById('step-' + next).classList.add('active');
-    }
-
-    function restart() {
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById('btn-ans-' + i).style.display = 'inline-block';
-        document.getElementById('ans-' + i).style.display = 'none';
-      }
-      nextStep(1);
     }
 
     // Conto alla rovescia: 17 dicembre 2026 ore 16:30 (ora italiana)
